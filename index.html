@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurbek Qulmamatov - Full Stack Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 150px 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 26px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #667eea;
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 100px 20px;
+            margin: 60px 0;
+            border-radius: 20px;
+        }
+
+        .about h2, .skills h2, .experience h2, .projects h2, .blog h2, .contact h2 {
+            font-size: 48px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ffd700;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 100px 20px;
+            margin: 60px 0;
+            border-radius: 20px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .skill-card h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .skill-card p {
+            font-size: 18px;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 100px 20px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 215, 0, 0.5);
+        }
+
+        .timeline-item {
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            width: 45%;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-content h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .timeline-content p {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 100px 20px;
+            margin: 60px 0;
+            border-radius: 20px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .project-card p {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        /* Blog Section */
+        .blog {
+            padding: 100px 20px;
+        }
+
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .blog-post {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-post h3 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .blog-post p {
+            font-size: 18px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 100px 20px;
+            margin: 60px 0;
+            border-radius: 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .contact-card a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            word-break: break-all;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            font-size: 18px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Particles Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 40px !important;
+            }
+
+            .projects-grid, .blog-posts, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">NQ</div>
+            <ul class="nav-links">
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#about">Men haqimda</a></li>
+                <li><a href="#skills">Ko'nikmalar</a></li>
+                <li><a href="#experience">Tajriba</a></li>
+                <li><a href="#projects">Loyihalar</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Nurbek Qulmamatov</h1>
+            <p>Full Stack Developer | 6+ yillik tajriba | Zamonaviy, samarali va innovatsion veb yechimlar yaratuvchi mutaxassis</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Bog'lanish</a>
+                <a href="https://github.com/" target="_blank" class="btn btn-secondary">GitHub Profil</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>Men haqimda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Salom! Men Nurbek Qulmamatov, tajribali full stack dasturchiman. 6 yildan ortiq vaqt mobaynida veb-dasturlash sohasida faoliyat yuritib kelmoqdaman. Mening asosiy yo'nalishim - mijozlarning ehtiyojlariga mos keladigan yuqori sifatli, responsiv va foydalanuvchiga qulay veb-ilovalar yaratish.</p>
+                    <p>Shu vaqt ichida turli loyihalarda ishtirok etdim: oddiy portfolio saytlaridan tortib, murakkab e-commerce platformalari, CRM tizimlari va korporativ veb-saytlargacha. Har bir loyihada zamonaviy texnologiyalarni qo'llashga va optimal yechimlarni topishga intilaman.</p>
+                    <p>Mening falsafam: Texnologiya - bu vosita, u insonlar hayotini osonlashtirishi kerak. Shuning uchun har bir loyihada foydalanuvchi tajribasiga (UX) va interfeys dizayniga (UI) alohida e'tibor beraman. Doimiy ravishda yangi texnologiyalarni o'rganaman va amaliyotda qo'llayman.</p>
+                    <p>Shaxsiy hayotimda kitob o'qish, sayohat qilish va yangi dasturlash challengelarini yechishni yaxshi ko'raman. Bu menga yangi g'oyalar va ilhom beradi.</p>
+                </div>
+                <div class="about-text">
+                    <p>Mening maqsadim - nafaqat kod yozish, balki biznes muammolarini hal qilish. Loyihalarim orqali kompaniyalar samaradorligini oshirish va foydalanuvchilarga qulaylik yaratishga hissa qo'shaman.</p>
+                    <p>Tajribam davomida quyidagi sohalarda ishlaganman: savdo, ta'lim, sog'liqni saqlash va ko'ngilochar industriya. Har bir loyihada agile metodologiyasidan foydalanib, jamoaviy ishni tashkil qilaman.</p>
+                    <p>Agar sizga professional veb-yechim kerak bo'lsa, men bilan bog'laning. Birgalikda ajoyib natijalarga erishamiz!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2>Ko'nikmalar</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Frontend Texnologiyalari</h3>
+                    <p>HTML5, CSS3, JavaScript (ES6+), React.js, Vue.js, Angular, Tailwind CSS, Bootstrap, SASS/SCSS</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Backend Texnologiyalari</h3>
+                    <p>Node.js, Express.js, Python (Django/Flask), PHP (Laravel/Symfony), Ruby on Rails, RESTful APIs, GraphQL</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Ma'lumotlar Bazasi</h3>
+                    <p>MongoDB, MySQL, PostgreSQL, SQLite, Firebase, Redis, Elasticsearch</p>
+                </div>
+                <div class="skill-card">
+                    <h3>DevOps va Tools</h3>
+                    <p>Git/GitHub, Docker, Kubernetes, AWS, Heroku, CI/CD (Jenkins/GitHub Actions), Figma, Adobe XD</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Boshqa Ko'nikmalar</h3>
+                    <p>Agile/Scrum, Test-Driven Development (TDD), SEO Optimallashtirish, Performance Tuning, Security Best Practices</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Tillar</h3>
+                    <p>O'zbek (Ona tili), Rus (Yuqori daraja), Ingliz (Intermediate), Turk (Basic)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2>Tajriba</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Senior Full Stack Developer - Global Tech Solutions</h3>
+                        <p><strong>2022 - Hozirgacha</strong></p>
+                        <p>Murakkab loyihalarni boshqarish, jamoa rahbarligi, arxitektura dizayni. React va Node.js yordamida skalalanuvchan tizimlar yaratish. Cloud integratsiyasi va optimizatsiya.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Full Stack Developer - Web Innovations Agency</h3>
+                        <p><strong>2020 - 2022</strong></p>
+                        <p>E-commerce va CRM tizimlarini ishlab chiqish. Frontend-backend integratsiyasi, database dizayni. Loyihalarni testlash va deploy.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Junior Developer - StartUp Ventures</h3>
+                        <p><strong>2018 - 2020</strong></p>
+                        <p>Asosiy dasturlash ko'nikmalarini egallash, birinchi loyihalarda ishtirok. HTML, CSS, JS va PHP bilan ish. Code review va jamoaviy rivojlanish.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Freelance Developer - Turli Mijozlar</h3>
+                        <p><strong>2017 - 2018</strong></p>
+                        <p>Kichik veb-saytlar va ilovalar yaratish. O'z-o'zini o'rganish, portfel yig'ish. Mijozlar bilan muloqot va loyiha boshqaruvi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2>Loyihalar</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Onlayn Savdo Platformasi</h3>
+                    <p>React va Node.js da qurilgan to'liq e-commerce tizimi. Mahsulot katalogi, savatcha, to'lov integratsiyasi va admin paneli.</p>
+                    <a href="https://example.com/project1" target="_blank" class="btn btn-primary">Batafsil</a>
+                </div>
+                <div class="project-card">
+                    <h3>CRM Tizimi</h3>
+                    <p>Django frameworkida ishlab chiqilgan mijozlar boshqaruvi tizimi. Analitika, avtomatizatsiya va integratsiyalar.</p>
+                    <a href="https://example.com/project2" target="_blank" class="btn btn-primary">Batafsil</a>
+                </div>
+                <div class="project-card">
+                    <h3>Shaxsiy Blog Platformasi</h3>
+                    <p>Laravel da qurilgan dinamik blog. Kontent boshqaruvi, kommentlar, SEO va social integratsiya.</p>
+                    <a href="https://example.com/project3" target="_blank" class="btn btn-primary">Batafsil</a>
+                </div>
+                <div class="project-card">
+                    <h3>Korporativ Veb-Sayt</h3>
+                    <p>Vue.js va Express da yaratilgan kompaniya sayti. Responsiv dizayn, animatsiyalar va kontakt formasi.</p>
+                    <a href="https://example.com/project4" target="_blank" class="btn btn-primary">Batafsil</a>
+                </div>
+                <div class="project-card">
+                    <h3>Mobil Ilova Backend</h3>
+                    <p>Node.js va MongoDB bilan real-time ma'lumotlar uchun backend. API dizayni va xavfsizlik.</p>
+                    <a href="https://example.com/project5" target="_blank" class="btn btn-primary">Batafsil</a>
+                </div>
+                <div class="project-card">
+                    <h3>Ta'lim Platformasi</h3>
+                    <p>Angular va Firebase da qurilgan onlayn kurslar tizimi. Video streaming, quizlar va sertifikatlar.</p>
+                    <a href="https://example.com/project6" target="_blank" class="btn btn-primary">Batafsil</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <h2>Blog</h2>
+            <div class="blog-posts">
+                <div class="blog-post">
+                    <h3>React.js da State Management: Redux vs Context API</h3>
+                    <p><strong>Sana: 2024-05-15</strong></p>
+                    <p>React ilovalarida state ni samarali boshqarish usullari. Afzalliklar va kamchiliklar taqqoslovi.</p>
+                    <a href="https://example.com/blog1" target="_blank" class="btn btn-secondary">To'liq o'qish</a>
+                </div>
+                <div class="blog-post">
+                    <h3>Docker bilan Loyihalarni Deploy Qilish</h3>
+                    <p><strong>Sana: 2024-06-20</strong></p>
+                    <p>Containerizatsiya va Docker yordamida veb-ilovalarni tez va xavfsiz deploy qilish bo'yicha qo'llanma.</p>
+                    <a href="https://example.com/blog2" target="_blank" class="btn btn-secondary">To'liq o'qish</a>
+                </div>
+                <div class="blog-post">
+                    <h3>SEO Optimallashtirish Asoslari</h3>
+                    <p><strong>Sana: 2024-07-10</strong></p>
+                    <p>Veb-saytlarni qidiruv tizimlariga moslashtirish. Amaliy maslahatlar va toollar.</p>
+                    <a href="https://example.com/blog3" target="_blank" class="btn btn-secondary">To'liq o'qish</a>
+                </div>
+                <div class="blog-post">
+                    <h3>GraphQL vs REST: Qaysi biri yaxshiroq?</h3>
+                    <p><strong>Sana: 2024-08-05</strong></p>
+                    <p>API dizaynidagi farqlar, foydalanish holatlari va migratsiya jarayoni.</p>
+                    <a href="https://example.com/blog4" target="_blank" class="btn btn-secondary">To'liq o'qish</a>
+                </div>
+                <div class="blog-post">
+                    <h3>AI Veb-Dasturlashda: Foydasi va Kelajagi</h3>
+                    <p><strong>Sana: 2024-09-01</strong></p>
+                    <p>Sun'iy intellektni veb-loyihalarda qo'llash. Misollar va trendlar.</p>
+                    <a href="https://example.com/blog5" target="_blank" class="btn btn-secondary">To'liq o'qish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Aloqa</h2>
+            <div class="contact-grid">
+                <div class="contact-card" onclick="window.open('https://t.me/NurbekQ_WebDeveloper', '_blank')">
+                    <div class="contact-icon">📱</div>
+                    <h3>Telegram</h3>
+                    <a href="https://t.me/NurbekQ_WebDeveloper" target="_blank">@NurbekQ_WebDeveloper</a>
+                </div>
+                <div class="contact-card" onclick="window.location.href='tel:+998991373455'">
+                    <div class="contact-icon">📞</div>
+                    <h3>Telefon</h3>
+                    <a href="tel:+998991373455">+998 99 137 34 55</a>
+                </div>
+                <div class="contact-card" onclick="window.open('https://github.com/', '_blank')">
+                    <div class="contact-icon">💻</div>
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/" target="_blank">github.com/username</a>
+                </div>
+                <div class="contact-card" onclick="window.open('mailto:email@example.com', '_blank')">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <a href="mailto:email@example.com">email@example.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Nurbek Qulmamatov. Barcha huquqlar himoyalangan. | Dizayn va ishlab chiqish: NQ</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 100; i++) {  // Increased number for better effect
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                    entry.target.style.opacity = 1;
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = 0;
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
